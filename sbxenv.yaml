@@ -28,6 +28,10 @@ kits:
   - source: "git+https://github.com/FooBarWidget/docker-sandbox-vscode-mixin-kit.git#ref=v1.0.0"
   - source: ./kits/project-setup
 
+ports:
+  # VSCode port. Sandbox and host port must match.
+  - sandbox: 4200
+    host: 4200
 lifecycle:
   initialize:
     - name: Check workspace
