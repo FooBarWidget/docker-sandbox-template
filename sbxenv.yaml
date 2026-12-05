@@ -32,6 +32,10 @@ ports:
   # VSCode port. Sandbox and host port must match.
   - sandbox: 4200
     host: 4200
+  # OpenCode web port. Sandbox and host port must match.
+  - sandbox: 4201
+    host: 4201
+
 lifecycle:
   initialize:
     - name: Check workspace
