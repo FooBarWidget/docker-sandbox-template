@@ -25,9 +25,9 @@ Edit `sbxenv.yaml` and customize these. Do not push these changes back to the re
 - If using OpenCode but not with OpenAI, customize `opencode_explore_model`.
 - Optionally customize the ports. Ensure no conflicts with other sandboxes' ports.
 
-### Github credentials (also every time token renews)
+### GitHub credentials (also every time token renews)
 
-Setup a Github personal access token, scoped to this specific repo, and provide it Docker Sandbox.
+Setup a GitHub personal access token, scoped to this specific repo, and provide it Docker Sandbox.
 
 - Create it [here](https://github.com/settings/personal-access-tokens/new).
 - Never set these permissions:
