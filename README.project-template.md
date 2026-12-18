@@ -1,6 +1,9 @@
 # Docker Sandbox environment for (PROJECT_NAME)
 
-This is a [Docker Sandbox](https://docs.docker.com/sandboxes/) environment for developing [(PROJECT_NAME)](https://link-to-project), located in `project/`. Don't use dev tools or AI agents on the host. Develop and even edit in the sandbox, to protect against supply chain attacks and rogue AI agents. Run even the editor (such as VSCode) inside the sandbox through the browser, mitigating malicious editor extensions.
+This is a [Docker Sandbox](https://docs.docker.com/sandboxes/) environment for developing [(PROJECT_NAME)](https://link-to-project). `project/` provides access to (PROJECT_NAME)'s code project; it is typically a symlink to a directory outside this sandbox repository.
+
+Why a sandbox:
+Don't use dev tools or AI agents on the host. Develop and even edit in the sandbox, to protect against supply chain attacks and rogue AI agents. Run even the editor (such as VSCode) inside the sandbox through the browser, mitigating malicious editor extensions.
 
 # Using this sandbox
 
@@ -52,8 +55,13 @@ Then store it in your OS keychain:
 
 ## Daily sandbox usage
 
+Tools (these commands also auto-create the sandbox):
+
 - Start a shell: `./bash.sh`
 - Run OpenCode: `./opencode.sh` or `./opencode-web.sh`
+
+Lifecycle commands:
+
 - Stop sandbox: `./stop.sh`
 - Destroy sandbox: `./destroy.sh`
 
