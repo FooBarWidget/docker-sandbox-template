@@ -20,6 +20,45 @@ capabilities:
   #             - GET
   #             - HEAD
 
+  # Opinionated least-privilege network policy for GitHub access.
+  # The 'contents' permission on access tokens allows overly broad
+  # permissions, so we lock them down here.
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      runtime:
+        deny:
+          # Prevent GraphQL from circumventing REST API restrictions
+          - hosts: [api.github.com]
+            methods: [ANY]
+            paths:
+              - /graphql
+
+          # Prevent release and release asset manipulation
+          - hosts: [api.github.com]
+            methods: [POST, PUT, PATCH, DELETE]
+            paths:
+              - /repos/*/*/releases
+              - /repos/*/*/releases/**
+          - uploads.github.com
+
+          # Prevent triggering privileged automation,
+          # bypassing security controls, and manipulating
+          # dependency inventory data
+          - hosts: [api.github.com]
+            methods: [POST]
+            paths:
+              - /repos/*/*/dispatches
+              - /repos/*/*/secret-scanning/push-protection-bypasses
+              - /repos/*/*/dependency-graph/snapshots
+              - /repos/*/*/code-scanning/codeql/variant-analyses
+
+          # Prevent deletion of CodeQL databases
+          - hosts: [api.github.com]
+            methods: [DELETE]
+            paths:
+              - /repos/*/*/code-scanning/codeql/databases/**
+
+
   ## To run additional scripts during sandbox creation:
   # - type: com.docker.sandbox/lifecycle@1
   #   config:

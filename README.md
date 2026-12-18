@@ -9,7 +9,7 @@ Benefits:
 
 Why use this opinionated template instead of building your own Docker Sandbox environment from scratch?
 
-- Integrates with GitHub, applying least privilege security controls
+- Integrates with GitHub, applying l[east privilege security controls](#github-integration-with-least-privilege)
 - Sandboxes VSCode
 - Provides [sandbox shell quality-of-life improvements](https://github.com/FooBarWidget/docker-sandbox-shell-improvements-mixin-kit)
 - Provides [OpenCode quality-of-life improvements](https://github.com/FooBarWidget/docker-sandbox-shell-improvements-mixin-kit)
@@ -34,7 +34,29 @@ When setup is complete, [README.project-template.md](README.project-template.md)
 - Share the sandbox repo with team members.
   - Individual team members can still make personalized, non-shared customizations.
 
-### Instructions
+### GitHub integration with least privilege
+
+Give AI agents enough GitHub access to do useful development work without unnecessarily exposing privileged repository operations.
+
+- **Repository-scoped credentials**: Uses fine-grained personal access tokens instead of granting the sandbox access to your regular GitHub CLI credentials.
+- **Secure credential storage**: Tokens are stored in the host's OS keychain and injected into requests by Docker Sandbox's network proxy. They aren't exposed to processes inside the sandbox.
+- **Fine-grained network restrictions**: GitHub's token permissions are sometimes too broad. For example, the permission needed to push code also allows release management and triggering certain workflows. The template restricts these additional capabilities through HTTP-level network policies.
+
+| Operation                                          | Sandbox access       |
+| -------------------------------------------------- | -------------------- |
+| Clone, fetch and push code                         | Allowed              |
+| Create and manage pull requests                    | Allowed via REST API |
+| Create, modify or delete releases                  | Blocked              |
+| Upload release artifacts                           | Blocked              |
+| Trigger repository_dispatch events                 | Blocked              |
+| Bypass secret-scanning push protection via the API | Blocked              |
+| Modify dependency inventory through the API        | Blocked              |
+| Delete CodeQL databases                            | Blocked              |
+| Access the GraphQL API                             | Blocked              |
+
+These controls complement GitHub branch protection and repository rulesets rather than replacing them.
+
+### Template adoption instructions
 
 Clone it and setup initial file structure:
 
