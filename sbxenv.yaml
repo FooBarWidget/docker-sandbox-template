@@ -36,10 +36,25 @@ ports:
   - sandbox: 4201
     host: 4201
 
+secrets:
+  github:
+    refresh: 1m
+    command: >-
+      '${{ env.fileDir }}'/scripts/fetch-github-pat.sh
+
+bindings:
+  github:
+    apiKey:
+      domains:
+        - api.github.com
+        - github.com
+
 lifecycle:
   initialize:
     - name: Check workspace
       command: ./scripts/check-workspace.sh
+    - name: Check SSH agent forwarding
+      command: ./scripts/check-ssh-agent-forwarding.sh
   preRemove:
     - name: Sync disks
       command: ./scripts/sync-disks.sh
