@@ -1,6 +1,6 @@
 This is a [Docker Sandbox](https://docs.docker.com/sandboxes/) environment for the project in `project/`. For project-specific instructions, see `project/AGENTS.md`.
 
-Before starting work on this repo, read the Docker Sandbox documentation.
+Before starting work on sandbox-related matters, read the Docker Sandbox documentation.
 
 When the AI harness is running inside the Docker Sandbox (you can check for existance of env var `SANDBOX_ID` at the start of the session):
 
