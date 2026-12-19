@@ -21,7 +21,7 @@ ln -s /path-to-PROJECT_NAME project
 
 ### Sandbox resource usage and ports
 
-Edit `sbxenv.yaml` and customize these. Do not push these changes back to the repo, they're local to you only.
+Edit `sbxenv.yaml` and customize these. Do not push these changes back to the repo, they're meant to be local to you only.
 
 - `agent`: keep `opencode` or set to `claude`.
 - `memory` and `cpus`. If planning to use the sandboxed VSCode, you need more memory.

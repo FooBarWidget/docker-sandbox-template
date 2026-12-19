@@ -78,7 +78,7 @@ Then customize these file contents:
   - Add or remove kits as-needed. Remove the jsdev-mixin-kit kit if your project does not need JavaScript/TypeScript tooling.
 - `README.md`:
   - Edit the parts involving PROJECT_NAME.
-  - If your project is not on GitHub, edit or remove the "One-time setup per sandbox project" section.
+  - If your project is not on GitHub, edit or remove the "Github credentials" section.
 - `kits/project-setup/project-setup.yaml`: optionally allow extra domains in your network policy, or install additional software.
 
 Then push your repo.
