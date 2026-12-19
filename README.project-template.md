@@ -5,6 +5,9 @@ This is a [Docker Sandbox](https://docs.docker.com/sandboxes/) environment for d
 Why a sandbox:
 Don't use dev tools or AI agents on the host. Develop and even edit in the sandbox, to protect against supply chain attacks and rogue AI agents. Run even the editor (such as VSCode) inside the sandbox through the browser, mitigating malicious editor extensions.
 
+> [!NOTE]
+> This sandbox was created with the help of [FooBarWidget/docker-sandbox-template](https://github.com/FooBarWidget/docker-sandbox-template).
+
 # Using this sandbox
 
 ## One-time setup per host
