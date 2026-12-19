@@ -54,7 +54,7 @@ lifecycle:
     - name: Check workspace
       command: ./scripts/check-workspace.sh
     - name: Check SSH agent forwarding
-      command: ./scripts/check-ssh-agent-forwarding.sh
+      command: ./scripts/block-ssh-agent-forwarding.sh
   preRemove:
     - name: Sync disks
       command: ./scripts/sync-disks.sh
