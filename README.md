@@ -65,9 +65,9 @@ git clone https://github.com/FooBarWidget/docker-sandbox-template.git your-sandb
 cd your-sandbox-name
 git remote rm origin
 
-git rm README.md
+git rm AGENTS.md README.md LICENSE.md
 git mv README.project-template.md README.md
-git rm LICENSE.md
+git mv AGENTS.project-template.md AGENTS.md
 ```
 
 Then customize these file contents:
