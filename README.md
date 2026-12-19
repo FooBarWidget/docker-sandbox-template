@@ -9,7 +9,7 @@ Benefits:
 
 Why use this opinionated template instead of building your own Docker Sandbox environment from scratch?
 
-- Integrates with GitHub, applying l[east privilege security controls](#github-integration-with-least-privilege)
+- Integrates with GitHub, applying [least privilege security controls](#github-integration-with-least-privilege)
 - Sandboxes VSCode
 - Provides [sandbox shell quality-of-life improvements](https://github.com/FooBarWidget/docker-sandbox-shell-improvements-mixin-kit)
 - Provides [OpenCode quality-of-life improvements](https://github.com/FooBarWidget/docker-sandbox-shell-improvements-mixin-kit)
@@ -31,8 +31,23 @@ When setup is complete, [README.project-template.md](README.project-template.md)
 
 - Customize the sandbox repo for proper integration with the code repo. For example, by setting the proper name, resource allocations, setup instructions, etc.
 
+  ```
+  From FooBarWidget/docker-sandbox-template
+  -> Create your-project-sandbox
+     - Customize name
+     - Customize settings
+     - Customize docs
+     - etc
+  ```
+
 - Share the sandbox repo with team members.
-  - Individual team members can still make personalized, non-shared customizations.
+
+  ```bash
+  # A team member:
+  git clone https://github.com/yourorg/your-project-sandbox.git
+  ```
+
+  Individual team members can still make personalized, non-shared customizations.
 
 ### GitHub integration with least privilege
 
